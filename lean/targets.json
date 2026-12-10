@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For each \\(X\\in\\mathbb N\\), define the two counts below.\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\nSince \\(T(8)=8-4+2-1=5\\) and \\(8=2\\cdot 2^2\\), we have \\(B(X)>0\\) for every \\(X\\ge 8\\). Lagneau conjectures that\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\nEquivalently, for every real \\(\\varepsilon>0\\) there exists \\(X_0\\in\\mathbb N\\) such that every \\(X\\in\\mathbb N\\) with \\(X\\ge X_0\\) satisfies\n\n$$B(X)>0\\quad\\text{and}\\quad\\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
+          "statement": "For each \\(X\\in\\mathbb N\\), define the two counts below.\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\nSince \\(T(8)=8-4+2-1=5\\) and \\(8=2\\cdot 2^2\\), we have \\(B(X)>0\\) for every \\(X\\ge 8\\). The OEIS A193351 comment conjectures that\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\nEquivalently, for every real \\(\\varepsilon>0\\) there exists \\(X_0\\in\\mathbb N\\) such that every \\(X\\in\\mathbb N\\) with \\(X\\ge X_0\\) satisfies\n\n$$B(X)>0\\quad\\text{and}\\quad\\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
           "title": "The asymptotic ratio of squares to twice squares in OEIS A193351",
           "value": "The conjecture compares the asymptotic counts of squares and integers of the form twice a square whose alternating divisor sums are prime."
         },
         "zh": {
-          "statement": "对每个 \\(X\\in\\mathbb N\\)，定义下列两个计数。\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\n由于 \\(T(8)=8-4+2-1=5\\) 且 \\(8=2\\cdot 2^2\\)，对每个 \\(X\\ge 8\\) 都有 \\(B(X)>0\\)。Lagneau 猜测\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\n等价地，对任意实数 \\(\\varepsilon>0\\)，存在 \\(X_0\\in\\mathbb N\\)，使得每个满足 \\(X\\ge X_0\\) 的自然数 \\(X\\) 都满足\n\n$$B(X)>0,\\qquad \\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
+          "statement": "对每个 \\(X\\in\\mathbb N\\)，定义下列两个计数。\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\n由于 \\(T(8)=8-4+2-1=5\\) 且 \\(8=2\\cdot 2^2\\)，对每个 \\(X\\ge 8\\) 都有 \\(B(X)>0\\)。OEIS A193351 的评论提出猜想\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\n等价地，对任意实数 \\(\\varepsilon>0\\)，存在 \\(X_0\\in\\mathbb N\\)，使得每个满足 \\(X\\ge X_0\\) 的自然数 \\(X\\) 都满足\n\n$$B(X)>0,\\qquad \\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
           "title": "OEIS A193351 中平方数与两倍平方数的计数比是否趋于一",
           "value": "该猜想比较两类整数的渐近计数。两类整数分别为平方数和两倍平方数，且都要求交错约数和为素数。"
         }
@@ -28,11 +28,11 @@
         "authors": [
           "Michel Lagneau"
         ],
-        "locator": "OEIS A193351, COMMENTS, paragraph beginning “For large k”. OEIS A071324 is identified in the sequence name as the alternating divisor sum.",
+        "locator": "OEIS A193351, COMMENTS, unsigned paragraph beginning “For large k”. The AUTHOR section identifies Michel Lagneau as the entry author. The earliest attribution of the comment is unverified. The sequence name identifies A071324 as the alternating divisor sum.",
         "path": "README.md",
-        "prior_credit": "Michel Lagneau is credited with the OEIS entry containing the unsigned asymptotic conjecture. Shreyansh Jaiswal reported further counts in the comments on April 19, 2025.",
-        "revision": "430ab1d774b41dd461d9c882f70f628e706bc682",
-        "sha256": "d8dfbc349dbeb58f7b41f282135b278208fe0a4001b039f4cb195033cb009dac"
+        "prior_credit": "Michel Lagneau is credited as the author of OEIS entry A193351, dated December 20, 2012. The asymptotic conjecture appears in an unsigned comment; its individual proposer and first posting date remain unverified. Shreyansh Jaiswal reported further finite counts in his signed comment on April 19, 2025.",
+        "revision": "349d5ea247c3a8d01984acf2ad3741e73f4beafc",
+        "sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7"
       },
       "state": "preparing",
       "target_digest": "8a8dd2e9eca7110f7e476627d783028977051a0a8f93cde69f16f6c7d14c1520"
