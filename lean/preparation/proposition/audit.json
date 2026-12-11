@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Above three the divisor list contains both the input and one. The sum includes the last divisor with the sign determined by its position.",
+      "clause": "divisor-sum",
+      "conclusion": "The first divisor has a positive sign. The alternating integer signs in the list sum agree with the indexed sign pattern in the manuscript.",
+      "definitions": "The divisor finset has one copy of each positive divisor. Sorting by greater than or equal starts with the input and ends with one. Mapping to integers preserves each value before signs alternate.",
+      "dependencies": "The frozen helper uses the Mathlib natural divisor finset, descending sort, integer coercion and list alternating sum.",
+      "hypotheses": "The prose defines the sum for inputs above three. The Lean helper is total, and the filter only uses its values as qualifying sums when the input exceeds three.",
+      "nonvacuity": "The divisor list is nonempty for every eligible input. At eight, the descending divisors give alternating sum five, which illustrates the stated sign convention.",
+      "quantifiers": "For each natural input above three, the divisor list contains all of its positive divisors and the sum runs over the entire list.",
+      "scope_and_credit": "OEIS line 200 supplies the descending starting order and line 324 confirms the positive first sign. This defines the same sum used by the two conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at three. Three is neither a square nor twice a square, so excluding it has no effect on either count.",
+      "clause": "eligible-integers",
+      "conclusion": "For a nonnegative integer, conversion to the naturals preserves its value. A negative sum converts to zero and fails primality, so the conversion introduces no spurious eligible input.",
+      "definitions": "Eligibility means strictly above three and with a positive prime integer alternating sum. The Lean natural primality test expresses that condition after integer-to-natural conversion.",
+      "dependencies": "Natural primality rejects zero and agrees with positive integer primality on nonnegative values. The eligibility filter uses the frozen integer divisor sum.",
+      "hypotheses": "The filter explicitly checks the strict cutoff at three and primality of the alternating sum before requiring the chosen square shape.",
+      "nonvacuity": "Eight exceeds three and its alternating divisor sum is the prime five, so the two eligibility conditions admit an actual input.",
+      "quantifiers": "Both counts apply the eligibility conjunction to every candidate natural number in the finite cutoff range.",
+      "scope_and_credit": "OEIS lines 131 and 200 define sequence membership. The separate pointwise classification at line 206 uses the same strict lower cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range of the successor of the cutoff includes the cutoff itself. The strict natural bound at the successor yields exactly the same input set.",
+      "clause": "two-counts",
+      "conclusion": "The first count tallies eligible squares and the second tallies eligible twice squares. These are the numerator and denominator in the order given by the source.",
+      "definitions": "The square class uses a natural root raised to the second power. The twice-square class multiplies that power by two. Finset cardinality counts inputs once each.",
+      "dependencies": "The construction uses the filtered finset cardinality for each fixed cutoff. Classical decidability permits each existential shape test inside that finite filter.",
+      "hypotheses": "The same positivity and primality conditions apply to both counts, and both use the same inclusive bound on the input.",
+      "nonvacuity": "Four is a qualifying square with alternating sum three. Eight is a qualifying twice square with alternating sum five. Both counts therefore have witnesses by cutoff eight.",
+      "quantifiers": "At each natural cutoff, both predicates count candidate natural inputs. A natural square root is existentially quantified inside each shape test.",
+      "scope_and_credit": "The two shapes and their ratio order come from the unsigned OEIS comment at line 212. Jaiswal’s line 218 counts illustrate the two classes at stated cutoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff eight the endpoint is included. At smaller cutoffs the proof of positivity is unnecessary because the conjecture concerns an eventual tail.",
+      "clause": "positive-denominator",
+      "conclusion": "The resulting count is positive for the whole tail beginning at eight. A limit threshold can be increased to at least eight to meet the explicit positivity conjunct.",
+      "definitions": "The denominator is the filtered cardinality of eligible inputs that are twice a square, with inclusive cutoff and natural root.",
+      "dependencies": "This uses the frozen finite counting filter, the divisor sum of eight and primality of five. It requires no uniform estimate of either count.",
+      "hypotheses": "Eight passes the strict lower bound, has prime alternating divisor sum five, and is twice the square of two. A cutoff at least eight puts it in the finset range.",
+      "nonvacuity": "The witness eight directly establishes eventual positivity and makes the real ratio meaningful for all sufficiently large cutoffs.",
+      "quantifiers": "The manuscript uses eight as a witness for every natural cutoff at least eight. Lean requires positive denominator at every cutoff from the chosen threshold onward.",
+      "scope_and_credit": "The explicit witness is supplied in the frozen explanation. OEIS lists eight as the third term and five as its corresponding prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shift by one translates strict natural cutoffs to inclusive natural cutoffs without changing convergence at infinity. The chosen threshold itself satisfies the tail inequality.",
+      "clause": "ratio-limit",
+      "conclusion": "The real absolute error is strictly less than the given tolerance and the denominator count is positive throughout the tail. This is the asserted convergence to one.",
+      "definitions": "Lean casts both natural counts to the reals and divides the square count by the twice-square count. The absolute value encloses the resulting real ratio minus one.",
+      "dependencies": "The limit is written directly using Mathlib real division and absolute value with natural cutoff quantifiers. It uses the two frozen counting functions.",
+      "hypotheses": "Both counts retain the same fixed eligibility filter and cutoff. The positive error tolerance is the only premise before choosing the tail threshold.",
+      "nonvacuity": "Eight provides an eventual positive denominator. Thus requiring positive denominators within the limit condition preserves the conjecture about the quotient.",
+      "quantifiers": "For each strictly positive real tolerance, Lean chooses a natural threshold and requires the conjunction at every natural cutoff at least that threshold.",
+      "scope_and_credit": "OEIS line 212 is the unsigned original conjecture. Michel Lagneau has entry credit. The separate classification theorem and Jaiswal’s finite observations leave the asymptotic comparison open in the supplied evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81e9421458bd7212ac6459e6b82ae3023b841d8db599c4f0b9c25e3266d30f36",
+  "repository": "lean4human/L4H-20261210-224912-949F-SquareToTwiceSquareRatioForPrimeAlternatingDivisorSums",
+  "reviewer_operation": "site-review-YnhkosVZdzSf43FUAhZprwvijAq7OnCf3_T1y_EzJb4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unsigned OEIS comment at line 212 introduces the conjectured limit of the square count divided by the twice-square count. The sequence description and program specify the positive-divisor order, sign and primality criterion. The manuscript and Lean count the same two natural shapes and use a common cutoff, with a shift by one reconciling strict and inclusive natural bounds. The witness eight justifies eventual positive denominator. The frozen conclusion is the full positive epsilon limit condition in the same direction. The separate pointwise classification at line 206 and the signed finite computations at line 218 have distinct scopes.",
+  "source_digest": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7",
+  "target_id": "proposition"
+}

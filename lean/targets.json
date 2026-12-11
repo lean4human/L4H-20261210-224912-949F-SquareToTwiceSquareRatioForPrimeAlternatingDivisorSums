@@ -24,6 +24,30 @@
           "value": "该猜想比较两类整数的渐近计数。两类整数分别为平方数和两倍平方数，且都要求交错约数和为素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first sequence term, three, belongs to neither counted shape. Replacing a strict natural cutoff by its inclusive predecessor reindexes both counts by one. Eight is included at the inclusive cutoff eight.",
+        "correspondence": {
+          "conclusion": "For every positive real tolerance there is a natural threshold beyond which, including the threshold itself, the denominator is positive and the real ratio lies strictly within that tolerance of one.",
+          "correspondence": "The finset filters by primality and the indicated square shape. The final quantifiers implement the limit of the square count divided by the twice-square count, with a positive denominator.",
+          "definitions": "The integer alternating divisor sum starts with the largest positive divisor and alternates signs through the divisor one. The two natural counts tally distinct qualifying inputs under the two shape predicates.",
+          "hypotheses": "Counted inputs are natural numbers strictly above three whose alternating divisor sums are positive primes. Both counts use the same inclusive natural cutoff.",
+          "reviewer": "site-review-YnhkosVZdzSf43FUAhZprwvijAq7OnCf3_T1y_EzJb4",
+          "scope": "The target captures the independent asymptotic question from the unsigned comment. The preceding classification conjecture is recorded in a separate problem, and Jaiswal’s follow-up supplies finite observations.",
+          "source_statement": "The unsigned comment beginning “For large k” in OEIS A193351 conjectures that the number of qualifying squares divided by the number of qualifying twice squares tends to one."
+        },
+        "dependencies": "The target imports Mathlib for the finite divisor set, descending list sort, alternating sum, primality, finset cardinality and real arithmetic. The upstream classification declaration establishes the separate pointwise claim.",
+        "domains": "Divisors, input integers, square roots, counts and cutoffs are natural numbers. Alternating sums are integers, and division and the error bound are real-valued.",
+        "evidence": {
+          "audit_sha256": "68bb15d8ece795ef95b52a27cb1ce98ab0d4aaddd949f0dc93c47dfa88e41266",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81e9421458bd7212ac6459e6b82ae3023b841d8db599c4f0b9c25e3266d30f36"
+        },
+        "nonvacuity": "Eight has positive prime alternating sum five and is twice the square of two. It supplies a denominator witness at every cutoff at least eight, so eventual denominator positivity is available independently of the limit claim.",
+        "preparer": "site-publication-349d5ea247c3a8d01984acf2ad3741e73f4beafc",
+        "reviewer": "site-review-YnhkosVZdzSf43FUAhZprwvijAq7OnCf3_T1y_EzJb4",
+        "source_sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7",
+        "target_digest": "8a8dd2e9eca7110f7e476627d783028977051a0a8f93cde69f16f6c7d14c1520"
+      },
       "source": {
         "authors": [
           "Michel Lagneau"
@@ -34,7 +58,7 @@
         "revision": "349d5ea247c3a8d01984acf2ad3741e73f4beafc",
         "sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a8dd2e9eca7110f7e476627d783028977051a0a8f93cde69f16f6c7d14c1520"
     }
   }

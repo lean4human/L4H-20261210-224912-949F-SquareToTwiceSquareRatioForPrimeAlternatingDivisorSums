@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number \\(k>3\\), list all its positive divisors in decreasing order \\(k=d_1>d_2>\\cdots>d_m=1\\). Define their alternating sum, starting with a plus sign, by\n\n$$T(k)=\\sum_{i=1}^{m}(-1)^{i-1}d_i.$$",
+      "id": "divisor-sum",
+      "lean_fragment": "  let alternatingDivisorSum : ℕ → ℤ := fun k =>\n    ((k.divisors.sort (· ≥ ·)).map fun d : ℕ ↦ (d : ℤ)).alternatingSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathbb P\\) be the set of positive prime integers. The set of eligible integers is\n\n$$\\mathcal S=\\{k\\in\\mathbb N\\mid k>3,\\ T(k)\\in\\mathbb P\\}.$$",
+      "id": "eligible-integers",
+      "lean_fragment": "    exact ((Finset.range (X + 1)).filter (fun k =>\n      3 < k ∧ Nat.Prime (alternatingDivisorSum k).toNat ∧ shape k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(X\\in\\mathbb N\\), define the two counts below.\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$",
+      "id": "two-counts",
+      "lean_fragment": "  let count : (ℕ → Prop) → ℕ → ℕ := fun shape X => by\n    classical\n    exact ((Finset.range (X + 1)).filter (fun k =>\n      3 < k ∧ Nat.Prime (alternatingDivisorSum k).toNat ∧ shape k)).card\n  let squares := count (fun k => ∃ m : ℕ, k = m ^ 2)\n  let twiceSquares := count (fun k => ∃ m : ℕ, k = 2 * m ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since \\(T(8)=8-4+2-1=5\\) and \\(8=2\\cdot 2^2\\), we have \\(B(X)>0\\) for every \\(X\\ge 8\\).",
+      "id": "positive-denominator",
+      "lean_fragment": "    exact ((Finset.range (X + 1)).filter (fun k =>\n      3 < k ∧ Nat.Prime (alternatingDivisorSum k).toNat ∧ shape k)).card\n  let squares := count (fun k => ∃ m : ℕ, k = m ^ 2)\n  let twiceSquares := count (fun k => ∃ m : ℕ, k = 2 * m ^ 2)\n  ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →\n    0 < twiceSquares X ∧ |(squares X : ℝ) / (twiceSquares X : ℝ) - 1| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\nEquivalently, for every real \\(\\varepsilon>0\\) there exists \\(X_0\\in\\mathbb N\\) such that every \\(X\\in\\mathbb N\\) with \\(X\\ge X_0\\) satisfies\n\n$$B(X)>0\\quad\\text{and}\\quad\\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
+      "id": "ratio-limit",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →\n    0 < twiceSquares X ∧ |(squares X : ℝ) / (twiceSquares X : ℝ) - 1| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-349d5ea247c3a8d01984acf2ad3741e73f4beafc",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the two cumulative counts and asks whether the count of squares divided by the count of twice squares tends to one.",
+      "credit": "OEIS credits Michel Lagneau as the entry author and dates the entry to December 20, 2012. The conjecture appears in an unsigned comment whose individual proposer and first posting date remain unverified. Shreyansh Jaiswal reported finite counts in a signed comment on April 19, 2025.",
+      "motivation": "OEIS A193351 asks whether squares and twice squares occur at the same asymptotic rate among integers with a prime alternating divisor sum.",
+      "statement": "For each \\(X\\in\\mathbb N\\), define the two counts below.\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\nSince \\(T(8)=8-4+2-1=5\\) and \\(8=2\\cdot 2^2\\), we have \\(B(X)>0\\) for every \\(X\\ge 8\\). The OEIS A193351 comment conjectures that\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\nEquivalently, for every real \\(\\varepsilon>0\\) there exists \\(X_0\\in\\mathbb N\\) such that every \\(X\\in\\mathbb N\\) with \\(X\\ge X_0\\) satisfies\n\n$$B(X)>0\\quad\\text{and}\\quad\\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
+      "title": "The asymptotic ratio of squares to twice squares in OEIS A193351"
+    },
+    "zh": {
+      "contribution": "形式化目标定义两类整数各自的累积计数，并询问平方数的计数除以两倍平方数的计数所得比值是否趋于一。",
+      "credit": "OEIS 署名 Michel Lagneau 为条目作者，条目日期为 2012 年 12 月 20 日。猜想见未署名评论，个人提出者和首次发表日期尚未核实。Shreyansh Jaiswal 在 2025 年 4 月 19 日的署名评论中给出了有限范围内的计数。",
+      "motivation": "OEIS A193351 询问，在交错约数和为素数的整数中，平方数与两倍平方数的计数是否以相同速率增长。",
+      "statement": "对每个 \\(X\\in\\mathbb N\\)，定义下列两个计数。\n\n$$\n\\begin{aligned}\nA(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists u\\in\\mathbb N\\ (k=u^2)\\},\\\\\nB(X)&=\\#\\{k\\in\\mathcal S\\mid k\\le X,\\ \\exists v\\in\\mathbb N\\ (k=2v^2)\\}.\n\\end{aligned}\n$$\n\n由于 \\(T(8)=8-4+2-1=5\\) 且 \\(8=2\\cdot 2^2\\)，对每个 \\(X\\ge 8\\) 都有 \\(B(X)>0\\)。OEIS A193351 的评论提出猜想\n\n$$\\lim_{X\\to\\infty}\\frac{A(X)}{B(X)}=1.$$\n\n等价地，对任意实数 \\(\\varepsilon>0\\)，存在 \\(X_0\\in\\mathbb N\\)，使得每个满足 \\(X\\ge X_0\\) 的自然数 \\(X\\) 都满足\n\n$$B(X)>0,\\qquad \\left|\\frac{A(X)}{B(X)}-1\\right|<\\varepsilon.$$",
+      "title": "OEIS A193351 中平方数与两倍平方数的计数比是否趋于一"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224912-949F-SquareToTwiceSquareRatioForPrimeAlternatingDivisorSums",
+  "review_scope": {
+    "boundary_cases": "The first sequence term, three, belongs to neither counted shape. Replacing a strict natural cutoff by its inclusive predecessor reindexes both counts by one. Eight is included at the inclusive cutoff eight.",
+    "correspondence": {
+      "conclusion": "For every positive real tolerance there is a natural threshold beyond which, including the threshold itself, the denominator is positive and the real ratio lies strictly within that tolerance of one.",
+      "correspondence": "The finset filters by primality and the indicated square shape. The final quantifiers implement the limit of the square count divided by the twice-square count, with a positive denominator.",
+      "definitions": "The integer alternating divisor sum starts with the largest positive divisor and alternates signs through the divisor one. The two natural counts tally distinct qualifying inputs under the two shape predicates.",
+      "hypotheses": "Counted inputs are natural numbers strictly above three whose alternating divisor sums are positive primes. Both counts use the same inclusive natural cutoff.",
+      "reviewer": "site-review-YnhkosVZdzSf43FUAhZprwvijAq7OnCf3_T1y_EzJb4",
+      "scope": "The target captures the independent asymptotic question from the unsigned comment. The preceding classification conjecture is recorded in a separate problem, and Jaiswal’s follow-up supplies finite observations.",
+      "source_statement": "The unsigned comment beginning “For large k” in OEIS A193351 conjectures that the number of qualifying squares divided by the number of qualifying twice squares tends to one."
+    },
+    "dependencies": "The target imports Mathlib for the finite divisor set, descending list sort, alternating sum, primality, finset cardinality and real arithmetic. The upstream classification declaration establishes the separate pointwise claim.",
+    "domains": "Divisors, input integers, square roots, counts and cutoffs are natural numbers. Alternating sums are integers, and division and the error bound are real-valued.",
+    "nonvacuity": "Eight has positive prime alternating sum five and is twice the square of two. It supplies a denominator witness at every cutoff at least eight, so eventual denominator positivity is available independently of the limit claim.",
+    "preparer": "site-publication-349d5ea247c3a8d01984acf2ad3741e73f4beafc",
+    "reviewer": "site-review-YnhkosVZdzSf43FUAhZprwvijAq7OnCf3_T1y_EzJb4",
+    "source_sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7",
+    "target_digest": "8a8dd2e9eca7110f7e476627d783028977051a0a8f93cde69f16f6c7d14c1520"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Lagneau"
+    ],
+    "locator": "OEIS A193351, COMMENTS, unsigned paragraph beginning “For large k”. The AUTHOR section identifies Michel Lagneau as the entry author. The earliest attribution of the comment is unverified. The sequence name identifies A071324 as the alternating divisor sum.",
+    "path": "README.md",
+    "prior_credit": "Michel Lagneau is credited as the author of OEIS entry A193351, dated December 20, 2012. The asymptotic conjecture appears in an unsigned comment; its individual proposer and first posting date remain unverified. Shreyansh Jaiswal reported further finite counts in his signed comment on April 19, 2025.",
+    "revision": "349d5ea247c3a8d01984acf2ad3741e73f4beafc",
+    "sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7"
+  },
+  "source_digest": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7",
+  "sources": {
+    "README.md": {
+      "sha256": "d04cfc121ef782828babb27f4b11a27773401a41893110aab5dadce07d8b2cb7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let alternatingDivisorSum : ℕ → ℤ := fun k =>\n    ((k.divisors.sort (· ≥ ·)).map fun d : ℕ ↦ (d : ℤ)).alternatingSum\n  let count : (ℕ → Prop) → ℕ → ℕ := fun shape X => by\n    classical\n    exact ((Finset.range (X + 1)).filter (fun k =>\n      3 < k ∧ Nat.Prime (alternatingDivisorSum k).toNat ∧ shape k)).card\n  let squares := count (fun k => ∃ m : ℕ, k = m ^ 2)\n  let twiceSquares := count (fun k => ∃ m : ℕ, k = 2 * m ^ 2)\n  ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →\n    0 < twiceSquares X ∧ |(squares X : ℝ) / (twiceSquares X : ℝ) - 1| < ε\n",
+    "state": "preparing",
+    "target_digest": "8a8dd2e9eca7110f7e476627d783028977051a0a8f93cde69f16f6c7d14c1520"
+  },
+  "target_id": "proposition"
+}
